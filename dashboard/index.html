@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar v5 — pre-token protocols valued from their own record</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Launch Radar <span class="ver">v5</span></h1>
+      <p class="sub">Pre-token protocols valued from their own record. Every term kept only if two held-out tests improve, control terms printed and refused, every rank shown with its bootstrap range, every farm plan netted at the band's low end.</p>
+    </div>
+  </div>
+  <div class="snap" id="snapLine">DefiLlama snapshot — fitted in this browser, no network</div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+<div class="checks" id="checks" aria-label="Checks recomputed on this page"></div>
+
+<section class="ledger" aria-label="Protocol accounting">
+  <div class="ledger-head"><h2>Protocol accounting <code>ledgerOf()</code></h2><span id="ledgerNote"></span></div>
+  <div class="ledger-bar" id="ledgerBar"></div>
+  <div class="ledger-legend" id="ledgerLegend"></div>
+</section>
+
+<section class="evidence" aria-label="Out-of-sample evidence">
+  <div class="ev-head">
+    <h2>Out-of-sample evidence <code>valueLadder()</code> · <code>oddsLadder()</code> · <code>rangeOf()</code></h2>
+    <span>a term is kept only if two held-out tests improve; sign holds is the share of 200 bootstrap refits keeping the sign; control terms must not help</span>
+  </div>
+  <div class="ev-grid">
+    <div class="ev-col">
+      <h3 id="valueTitle">Value if a token launches — typical miss</h3>
+      <table class="ladder" id="valueLadder"></table>
+      <p class="fit-note" id="valueFit"></p>
+    </div>
+    <div class="ev-col">
+      <h3 id="oddsTitle">Token odds — Brier score (share called right)</h3>
+      <table class="ladder" id="oddsLadder"></table>
+      <p class="fit-note" id="oddsFit"></p>
+    </div>
+    <div class="ev-col">
+      <h3>Is the printed range honest?</h3>
+      <table class="ladder" id="honestyTable"></table>
+      <h3 class="mt">The record behind the odds</h3>
+      <table class="ladder" id="ageTable"></table>
+      <p class="fit-note">Reading it: a term that fails for value can still earn its place in the odds. The odds are the peers' record, not a forecast.</p>
+    </div>
+    <div class="ev-col scatter-col">
+      <h3>Cap vs TVL — traded (amber), board (violet), P25–P75 band</h3>
+      <div id="scatter"></div>
+      <p class="fit-note" id="scatterNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <div class="chips" id="tierChips"></div>
+  <div class="ctl-row">
+    <input id="search" type="search" placeholder="Search name, chain, category" aria-label="Search">
+    <select id="catFilter" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chainFilter" aria-label="Chain"><option value="">All chains</option></select>
+    <button id="resetBtn" type="button">Reset</button>
+    <button id="csvBtn" type="button">CSV</button>
+    <button id="jsonBtn" type="button">JSON</button>
+    <label class="ctl">Ticket
+      <select id="ticketSel"><option value="1000">$1K</option><option value="5000" selected>$5K</option><option value="25000">$25K</option></select>
+    </label>
+    <label class="ctl">Drop share <span id="dropVal">10%</span>
+      <input id="dropRange" type="range" min="2" max="30" step="1" value="10">
+    </label>
+    <label class="ctl">Horizon
+      <select id="horizonSel"><option value="28">4 wk</option><option value="84" selected>12 wk</option><option value="182">26 wk</option></select>
+    </label>
+    <span class="rowcount" id="rowCount"></span>
+  </div>
+</section>
+
+<main>
+  <table class="board" id="boardTable">
+    <thead><tr>
+      <th data-sort="rank"># · Range</th><th data-sort="name">Protocol</th><th data-sort="tvl">TVL</th>
+      <th data-sort="change7d">7d</th><th data-sort="years">No-token age</th><th data-sort="odds">Token odds</th>
+      <th data-sort="launch">If it launches</th><th data-sort="implied">Implied value · P25–P75</th>
+      <th data-sort="perHour">Verdict · net of fees</th><th data-sort="perHour">Net / hour</th><th>Farm plan</th>
+    </tr></thead>
+    <tbody id="boardBody"></tbody>
+  </table>
+</main>
+
+<aside class="detail" id="detail" hidden aria-label="Protocol detail">
+  <button class="detail-close" id="detailClose" type="button">Close</button>
+  <div id="detailBody"></div>
+</aside>
+
+<footer>
+  <p id="methodNote"></p>
+  <p>Implied value = launch value × launch odds. Launch value is the fitted curve at the protocol's TVL, chain count and years listed; launch odds is the share of dated peers like it that record a token. A protocol records no token on DefiLlama's record — that is never proof it has none. Farm slices split the drop over the whole TVL, so most plans are honest SKIPs; every plan is also netted at the band's low end. No protocol is named in the code: the screen, the ladders and the bootstrap decide.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
